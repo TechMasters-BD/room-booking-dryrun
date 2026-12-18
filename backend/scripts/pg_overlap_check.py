@@ -10,7 +10,9 @@ same moment, then (U3) 20 rounds of two threads cancelling one fresh future book
 same moment and a check that list_bookings_for returns YYYY-MM-DDTHH:MM:SS times, then
 (U4) a day-view check (a booking 23:00 -> 00:30 seen from the next day as booked 00:00-00:30
 in the API time form) and a finder check (a booking that only touches the search time still
-lists the room), then deletes only the room and bookings it created. It prints PASS, or FAIL with
+lists the room), then (Performance Validation) 50 rounds of 4 threads booking the very same slot
+at the same moment (one booked, the rest refused as an overlap, never a deadlock), then deletes
+only the room and bookings it created. It prints PASS, or FAIL with
 the check that failed, and exits 0 or 1. It talks to the database only through roombooker.db.
 Not part of `make verify`.
 """
@@ -76,6 +78,33 @@ def check_concurrent_bookings(room_id, first_start):
             thread.join()
         if sorted(outcomes) != ["booked", "overlap"]:
             raise CheckFailed(f"concurrency round {round_number}: {outcomes}")
+
+
+SAME_SLOT_ROUNDS = 50
+SAME_SLOT_BOOKERS = 4
+
+
+def check_same_slot_bookings(room_id, first_start):
+    """Performance Validation: several people ask for the very same slot at the same moment.
+    Exactly one is booked and every other one gets BookingOverlap (409), never another error
+    such as a deadlock (NFR1.4: "every other request gets 409, never 500")."""
+    for round_number in range(SAME_SLOT_ROUNDS):
+        start = first_start + timedelta(hours=round_number)
+        barrier = threading.Barrier(SAME_SLOT_BOOKERS)
+        outcomes = []
+        threads = [
+            threading.Thread(
+                target=book_together,
+                args=(barrier, outcomes, room_id, start, start + timedelta(hours=1)),
+            )
+            for _ in range(SAME_SLOT_BOOKERS)
+        ]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        if sorted(outcomes) != ["booked"] + ["overlap"] * (SAME_SLOT_BOOKERS - 1):
+            raise CheckFailed(f"same-slot round {round_number}: {outcomes}")
 
 
 def cancel_together(barrier, outcomes, booking_id, now):
@@ -176,6 +205,7 @@ def main():
         check_list_time_form(room_id, day + timedelta(days=3))
         check_day_view_clipping(room_id, day + timedelta(days=4))
         check_finder_touching(room_id, day + timedelta(days=7))
+        check_same_slot_bookings(room_id, day + timedelta(days=10))
     except CheckFailed as failure:
         print(f"FAIL: {failure}")
         return 1
@@ -185,7 +215,8 @@ def main():
         "PASS: direct overlapping insert refused; 20 concurrency rounds left one booking each; "
         "20 double-cancel rounds cancelled once each; list times are YYYY-MM-DDTHH:MM:SS; "
         "day view clips a booking from the day before to 00:00; finder lists a room whose "
-        "booking only touches the search"
+        "booking only touches the search; 50 same-slot rounds of 4 bookers left one booking "
+        "each and refused the rest with an overlap"
     )
     return 0
 

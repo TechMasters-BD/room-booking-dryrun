@@ -2,6 +2,14 @@
 # `make frontend` for that. Values come from .env (copy .env.example; .env is git-ignored).
 # Steps: docs/deploy.md.
 
+# Each service keeps at most 3 log files of 10 MB (Observability Setup, Q3 = A): the api health
+# check alone writes a line every 10 s.
+x-logging: &capped-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
     image: postgres:17.6
@@ -18,6 +26,7 @@ services:
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    logging: *capped-logs
     # No ports: only web is published.
 
   api:
@@ -41,6 +50,7 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+    logging: *capped-logs
     # No ports: reached only through web's /api/ proxy.
 
   web:
@@ -53,6 +63,7 @@ services:
       api:
         condition: service_healthy
     restart: unless-stopped
+    logging: *capped-logs
 
 volumes:
   pgdata:

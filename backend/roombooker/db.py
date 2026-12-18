@@ -258,6 +258,14 @@ def list_rooms():
 # --- Bookings -----------------------------------------------------------------------------
 
 SELECT_ROOM_NAME = "SELECT name FROM rooms WHERE id = ?"
+# The room lookup inside create_booking. On PostgreSQL it locks the room's row, so two
+# bookings for one room wait in line: two clashing inserts reaching the exclusion constraint
+# together can deadlock (Performance Validation: 500 instead of 409). The constraint still
+# decides; the lock only orders the inserts. SQLite's BEGIN IMMEDIATE already queues writers.
+SELECT_ROOM_FOR_BOOKING = {
+    SQLITE: SELECT_ROOM_NAME,
+    POSTGRESQL: SELECT_ROOM_NAME + " FOR UPDATE",
+}
 INSERT_BOOKING = (
     "INSERT INTO bookings (room_id, user_name, start_at, end_at) VALUES (?, ?, ?, ?) RETURNING id"
 )
@@ -306,7 +314,7 @@ def create_booking(room_id, user_name, start_at, end_at):
     """
     try:
         with write() as conn:
-            row = conn.execute(sql(SELECT_ROOM_NAME), (room_id,)).fetchone()
+            row = conn.execute(sql(SELECT_ROOM_FOR_BOOKING[engine()]), (room_id,)).fetchone()
             if row is None:
                 raise RoomNotFound(room_id)
             values = (room_id, user_name, _time_value(start_at), _time_value(end_at))

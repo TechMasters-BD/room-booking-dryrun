@@ -267,3 +267,45 @@ def test_concurrent_overlapping_bookings_leave_exactly_one(db_path):
 
     assert booking_count() == 20
     assert time.perf_counter() - started < 10
+
+
+class RecordingConnection:
+    """Stands in for a psycopg connection: records each statement, answers a room name and
+    then a booking id."""
+
+    def __init__(self, statements):
+        self._statements = statements
+        self._rows = [("Atlas",), (7,)]
+
+    def execute(self, statement, *args):
+        self._statements.append(statement)
+        return self
+
+    def fetchone(self):
+        return self._rows.pop(0)
+
+    def commit(self):
+        pass
+
+    def rollback(self):
+        pass
+
+    def close(self):
+        pass
+
+
+# 19. Performance Validation found clashing PostgreSQL inserts deadlocking (500, not 409).
+#     On PostgreSQL the room is looked up with a row lock, so bookings for one room wait in
+#     line and the later one meets the exclusion constraint (409) instead of a deadlock.
+def test_postgresql_booking_locks_the_room_row_first(monkeypatch):
+    statements = []
+    monkeypatch.setattr(db, "engine", lambda: db.POSTGRESQL)
+    monkeypatch.setattr(db, "_open", lambda: RecordingConnection(statements))
+
+    booking = db.create_booking(
+        3, "Sam", datetime(2026, 12, 22, 10, 0), datetime(2026, 12, 22, 11, 0)
+    )
+
+    assert statements[0] == "SELECT name FROM rooms WHERE id = %s FOR UPDATE"
+    assert statements[1].startswith("INSERT INTO bookings")
+    assert booking["id"] == 7

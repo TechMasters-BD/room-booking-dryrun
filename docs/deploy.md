@@ -160,7 +160,24 @@ listed at `http://localhost:8080/api/rooms`. The data lives in the named volume 
 
 - `docker compose ps`: health of each service.
 - `docker compose logs -f api`: the API's one line per request and "schema upgraded to
-  version N" on start.
+  version N" on start. A `5` in the status column (500, 502, 503) is an error; 404, 409 and 422
+  are normal answers. Each service keeps at most 3 log files of 10 MB.
+- Health poller: after each deploy, start it in its own terminal from the workspace root and
+  leave it running:
+
+  ```bash
+  backend/.venv/bin/python backend/scripts/watch_health.py
+  ```
+
+  Every minute it asks `/api/health` through nginx and appends one line to
+  `monitoring/health.log` (git-ignored). After 3 failures in a row it prints a loud
+  `WARNING`, and it says when health is back. If you see the warning, follow the incident
+  steps (start with `docker compose ps`). Stop it with Ctrl+C.
+- Availability SLO: 99% of checks OK during office hours (Mon–Fri 08:00–18:00) over 30 days:
+
+  ```bash
+  backend/.venv/bin/python backend/scripts/watch_health.py --report
+  ```
 
 ## Rollback
 
@@ -192,7 +209,15 @@ cause on `main`, wait for green CI and deploy again.
 
 ## Backup
 
-Every deploy takes one into `backups/` (step 1). For an extra one at any other time, by hand:
+Every deploy takes one into `backups/` (step 1). The mob's driver also takes one at the start of
+every office day, so at most one office day of bookings can be lost:
+
+```bash
+mkdir -p backups
+docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "backups/daily-$(date +%Y%m%d).sql"
+```
+
+Keep at least the newest two files. For an extra one at any other time, by hand:
 
 ```bash
 docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > backup.sql

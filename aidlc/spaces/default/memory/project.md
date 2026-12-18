@@ -90,6 +90,8 @@
 
 - ALWAYS write the frontend in plain JavaScript. (affirmed 2026-12-16)
 
+- ALWAYS name incident contacts (responders, escalation, channels) by role only, with no personal names or contact details, because this repository is public; mark any channel name as a placeholder to replace for real use. (learned 2026-12-18) <!-- cid:261216-room-booking:incident-response:a99da87fafa3b11a0fdc035ad8cbd91052f2a19f8d017cf4545105b4f968f0b0 -->
+
 ## Corrections
 
 <!-- Project-specific corrections from human feedback. -->
