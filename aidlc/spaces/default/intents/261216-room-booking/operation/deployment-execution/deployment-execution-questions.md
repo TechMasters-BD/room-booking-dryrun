@@ -20,3 +20,24 @@ C. No deploy now. Record that nothing was deployed, and keep the deploy checks (
 X. Other (please specify)
 
 [Answer]: B. Their words: "Option 2. First commit all the work so far to main: one commit per unit if the history allows, otherwise one commit with a clear message. I'll push and wait for green CI, then you run each deploy command here, showing it first. I create .env myself and you never open it."
+
+## Preparation done (2026-12-18)
+
+- `docs/deploy.md` gained the deploy name, the backup before every deploy, the `deploy-*` and `deployed` tags, and rollback to `deployed` with a backup restore. `.gitignore` gained `backups/`.
+- `make verify` passed (233 pytest, 81 vitest).
+- Commit `d1119de` on `main` holds all the work, the AI-DLC records and `.env.example`. It is one commit because the units share files. It does not include `.env`, `backups/` or `backend/roombooker.egg-info/`. Nothing was pushed.
+
+## Consolidated Summary Confirmation
+
+- A person pushes `main` and waits until all three CI jobs pass, including the new `.env.example` check. Nothing is deployed before CI is green.
+- The person creates `.env` from `.env.example`. AI-DLC never opens either file.
+- AI-DLC then runs each deploy step from `docs/deploy.md` and `cd-config.md` in this chat, and shows every command before running it. The steps are: name, then `up -d --build` (no backup, because this is the first deploy), `ps`, smoke check, time zone, database guard, then the person looks for "API connected", then the tags.
+- If any check fails, AI-DLC rolls back at once. This is the first deploy, so there is no `deployed` tag: the rollback runs `docker compose down` and keeps the volume.
+- AI-DLC writes `deployment-log.md`, `smoke-test-results.md` and `health-check-report.md` from the real output.
+
+Does this all look correct before I generate the artifact?
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct
