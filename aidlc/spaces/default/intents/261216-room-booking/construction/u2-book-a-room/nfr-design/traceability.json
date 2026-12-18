@@ -1,0 +1,22 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-book-a-room",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR2.3", "NFR1.4", "NFR1.5", "NFR5.5", "NFR5.1", "NFR1.6", "NFR1.7", "NFR5.6", "NFR5.7", "NFR3.2", "NFR3.3", "NFR4.2"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "performance-design.md: one lookup and one insert per booking; timed by hand" },
+    { "id": "NFR1.2", "status": "OK", "target": "performance-design.md: guard index bookings_room_start on SQLite, GiST index on PostgreSQL" },
+    { "id": "NFR1.3", "status": "OK", "target": "performance-design.md: one-insert write transaction; 20 rounds under 10 seconds" },
+    { "id": "NFR2.3", "status": "OK", "target": "security-design.md: exception to status table, {\"detail\"} bodies" },
+    { "id": "NFR1.4", "status": "OK", "target": "scalability-design.md: tests/test_concurrency.py, two threads, 20 rounds" },
+    { "id": "NFR1.5", "status": "OK", "target": "scalability-design.md: touching slots and other rooms in the same round" },
+    { "id": "NFR5.5", "status": "OK", "target": "scalability-design.md: 50 rooms, 5,000 bookings, one process" },
+    { "id": "NFR5.1", "status": "N/A", "target": "U1's persistence requirement, cited as a source only; already designed and built in u1-skeleton" },
+    { "id": "NFR1.6", "status": "OK", "target": "reliability-design.md: schema step 2 triggers (SQLite) and exclusion constraint (PostgreSQL)" },
+    { "id": "NFR1.7", "status": "OK", "target": "reliability-design.md: write() with BEGIN IMMEDIATE, sqlite3 5-second timeout" },
+    { "id": "NFR5.6", "status": "OK", "target": "reliability-design.md: step 2 appended to STEPS, run once by migrate()" },
+    { "id": "NFR5.7", "status": "OK", "target": "reliability-design.md: SQLite overlap pre-check raises SchemaStepError; PostgreSQL refuses the constraint" },
+    { "id": "NFR3.2", "status": "OK", "target": "reliability-design.md: now as a function argument, datetime.now(); TZ passed by U5" },
+    { "id": "NFR3.3", "status": "OK", "target": "reliability-design.md: strptime parse, isoformat(timespec=seconds) storage" },
+    { "id": "NFR4.2", "status": "OK", "target": "reliability-design.md: make verify at the U2 checkpoint" }
+  ]
+}

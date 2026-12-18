@@ -1,0 +1,14 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-availability",
+  "upstream_ids": ["AC4.1.1", "AC4.1.2", "AC4.1.3", "AC4.1.4", "AC4.2.1", "AC4.2.2", "AC4.2.3"],
+  "coverage": [
+    { "id": "AC4.1.1", "status": "OK", "target": "BR9.4, BR9.5, BR9.6, BR9.8, BR11.1, BR11.4" },
+    { "id": "AC4.1.2", "status": "OK", "target": "BR9.7, BR9.2" },
+    { "id": "AC4.1.3", "status": "OK", "target": "BR9.5" },
+    { "id": "AC4.1.4", "status": "OK", "target": "BR9.1, BR9.3" },
+    { "id": "AC4.2.1", "status": "OK", "target": "BR10.3, BR10.4, BR10.5, BR10.6, BR11.2, BR11.3" },
+    { "id": "AC4.2.2", "status": "OK", "target": "BR10.5, BR11.2" },
+    { "id": "AC4.2.3", "status": "OK", "target": "BR10.1, BR10.2" }
+  ]
+}

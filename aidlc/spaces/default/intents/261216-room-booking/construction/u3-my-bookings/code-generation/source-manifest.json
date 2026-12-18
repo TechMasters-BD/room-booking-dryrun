@@ -1,0 +1,25 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-my-bookings",
+  "version": 1,
+  "writes": [
+    { "path": "backend/roombooker/bookings.py" },
+    { "path": "backend/roombooker/db.py" },
+    { "path": "backend/roombooker/api.py" },
+    { "path": "backend/tests/test_my_bookings.py" },
+    { "path": "backend/tests/test_my_bookings_db.py" },
+    { "path": "backend/tests/test_my_bookings_api.py" },
+    { "path": "backend/tests/test_booking_api.py" },
+    { "path": "backend/scripts/pg_overlap_check.py" },
+    { "path": "frontend/src/api.js" },
+    { "path": "frontend/src/api.test.js" },
+    { "path": "frontend/src/App.jsx" },
+    { "path": "frontend/src/styles.css" },
+    { "path": "frontend/src/components/TopBar.jsx" },
+    { "path": "frontend/src/components/BookingRow.jsx" },
+    { "path": "frontend/src/components/BookingRow.test.jsx" },
+    { "path": "frontend/src/pages/MyBookingsPage.jsx" },
+    { "path": "frontend/src/pages/MyBookingsPage.test.jsx" },
+    { "path": "docs/deploy.md" }
+  ]
+}

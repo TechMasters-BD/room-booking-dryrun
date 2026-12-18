@@ -1,0 +1,15 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-skeleton",
+  "upstream_ids": ["NFR2.1", "NFR2.2", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR3.1", "NFR4.1"],
+  "coverage": [
+    { "id": "NFR2.1", "status": "OK", "target": "security-design.md: one set of exception handlers turning 422, 404, 405, 409 and 500 into {\"detail\": ...}" },
+    { "id": "NFR2.2", "status": "OK", "target": "security-design.md: 500 handler answers \"Something went wrong.\"; traceback only in the log (observability-design.md)" },
+    { "id": "NFR5.1", "status": "OK", "target": "reliability-design.md: DATABASE_URL selects SQLite file or PostgreSQL" },
+    { "id": "NFR5.2", "status": "OK", "target": "reliability-design.md: schema_version table with numbered add-only steps run once on start" },
+    { "id": "NFR5.3", "status": "OK", "target": "reliability-design.md: PRAGMA foreign_keys = ON on every SQLite connection" },
+    { "id": "NFR5.4", "status": "OK", "target": "reliability-design.md: fail fast at start; rollback and 500 detail during a request" },
+    { "id": "NFR3.1", "status": "OK", "target": "reliability-design.md: step 1 time columns per database and check end_at > start_at" },
+    { "id": "NFR4.1", "status": "OK", "target": "reliability-design.md: make verify at the U1 checkpoint" }
+  ]
+}

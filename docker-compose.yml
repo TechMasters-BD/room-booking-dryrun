@@ -1,0 +1,58 @@
+# Room Booker deploy on the mob laptop (U5). Not for local development: use `make backend` and
+# `make frontend` for that. Values come from .env (copy .env.example; .env is git-ignored).
+# Steps: docs/deploy.md.
+
+services:
+  db:
+    image: postgres:17.6
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # $$ so the container's own variables are read inside the container.
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    # No ports: only web is published.
+
+  api:
+    build: ./backend
+    environment:
+      # The password is letters and digits only (.env.example), so this URL needs no encoding.
+      DATABASE_URL: postgresql://${POSTGRES_USER:?set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:?set POSTGRES_DB in .env}
+      TZ: ${TZ:?set TZ in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # Python's standard library only; no extra HTTP client in the image.
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    # No ports: reached only through web's /api/ proxy.
+
+  web:
+    build: ./frontend
+    ports:
+      # 127.0.0.1 by default: only this laptop can open the app. Set WEB_BIND=0.0.0.0 in .env to
+      # let others on the network in (there is no sign-in).
+      - "${WEB_BIND:-127.0.0.1}:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

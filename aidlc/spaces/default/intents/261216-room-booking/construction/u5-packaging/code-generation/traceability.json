@@ -1,0 +1,15 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-packaging",
+  "upstream_ids": ["AC5.1.1", "AC5.1.2", "AC5.1.3", "NFR2.4", "NFR5.8", "NFR1.8", "NFR3.4", "NFR4.3"],
+  "coverage": [
+    { "id": "AC5.1.1", "status": "OK", "target": "backend/scripts/smoke_check.py" },
+    { "id": "AC5.1.2", "status": "OK", "target": "docs/deploy.md" },
+    { "id": "AC5.1.3", "status": "OK", "target": "frontend/nginx.conf" },
+    { "id": "NFR2.4", "status": "OK", "target": "frontend/nginx.conf" },
+    { "id": "NFR5.8", "status": "OK", "target": "docker-compose.yml" },
+    { "id": "NFR1.8", "status": "OK", "target": ".github/workflows/ci.yml" },
+    { "id": "NFR3.4", "status": "OK", "target": "backend/scripts/smoke_check.py" },
+    { "id": "NFR4.3", "status": "OK", "target": ".github/workflows/ci.yml" }
+  ]
+}

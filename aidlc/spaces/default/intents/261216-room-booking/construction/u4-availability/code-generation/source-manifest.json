@@ -1,0 +1,31 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-availability",
+  "version": 1,
+  "writes": [
+    { "path": "backend/roombooker/availability.py" },
+    { "path": "backend/roombooker/bookings.py" },
+    { "path": "backend/roombooker/db.py" },
+    { "path": "backend/roombooker/api.py" },
+    { "path": "backend/tests/test_availability.py" },
+    { "path": "backend/tests/test_availability_db.py" },
+    { "path": "backend/tests/test_availability_api.py" },
+    { "path": "backend/scripts/pg_overlap_check.py" },
+    { "path": "frontend/src/times.js" },
+    { "path": "frontend/src/times.test.js" },
+    { "path": "frontend/src/api.js" },
+    { "path": "frontend/src/api.test.js" },
+    { "path": "frontend/src/App.jsx" },
+    { "path": "frontend/src/styles.css" },
+    { "path": "frontend/src/components/TopBar.jsx" },
+    { "path": "frontend/src/components/BookingForm.jsx" },
+    { "path": "frontend/src/components/DaySlots.jsx" },
+    { "path": "frontend/src/components/DaySlots.test.jsx" },
+    { "path": "frontend/src/components/RoomFinder.jsx" },
+    { "path": "frontend/src/components/RoomFinder.test.jsx" },
+    { "path": "frontend/src/pages/DayPage.jsx" },
+    { "path": "frontend/src/pages/DayPage.test.jsx" },
+    { "path": "frontend/src/pages/FindPage.jsx" },
+    { "path": "frontend/src/pages/FindPage.test.jsx" }
+  ]
+}

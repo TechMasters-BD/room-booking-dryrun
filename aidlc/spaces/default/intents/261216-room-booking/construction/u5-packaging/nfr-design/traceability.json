@@ -1,0 +1,12 @@
+{
+  "stage": "nfr-design",
+  "unit": "u5-packaging",
+  "upstream_ids": ["NFR2.4", "NFR5.8", "NFR1.8", "NFR3.4", "NFR4.3"],
+  "coverage": [
+    { "id": "NFR2.4", "status": "OK", "target": "D7, D8, D12" },
+    { "id": "NFR5.8", "status": "OK", "target": "D8, D10" },
+    { "id": "NFR1.8", "status": "OK", "target": "D11" },
+    { "id": "NFR3.4", "status": "OK", "target": "D9" },
+    { "id": "NFR4.3", "status": "OK", "target": "D11" }
+  ]
+}

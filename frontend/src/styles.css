@@ -1,0 +1,484 @@
+/* Room Booker: all styles live in this file (plain CSS, no framework). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --text: #1f2328;
+  --muted: #57606a;
+  --border: #d0d7de;
+  --surface: #f6f8fa;
+  --accent: #0b5cad;
+  --success: #116329;
+  --error: #a40e26;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* --- Top bar (M0) --- */
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.app-name {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.top-nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.top-nav-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.top-nav-link:hover,
+.top-nav-link:focus-visible {
+  text-decoration: underline;
+}
+
+.top-nav-link[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* --- API badge: dot plus text; colour is never the only signal --- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  background: #ffffff;
+}
+
+.badge-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.badge-connected .badge-dot {
+  background: var(--success);
+}
+
+.badge-unreachable .badge-dot {
+  background: var(--error);
+}
+
+/* --- Page --- */
+
+.page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* --- Rooms table --- */
+
+.room-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.room-table th,
+.room-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.room-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* --- Room form --- */
+
+.room-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  min-width: 0;
+}
+
+#room-name {
+  width: 16rem;
+  max-width: 100%;
+}
+
+#room-capacity {
+  width: 6rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: #ffffff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Messages --- */
+
+.message {
+  margin: 0.75rem 0;
+  color: var(--muted);
+}
+
+.message-success {
+  color: var(--success);
+}
+
+.message-error {
+  color: var(--error);
+}
+
+/* --- Name in the top bar (M0) --- */
+
+.user-name-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.user-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  color: var(--accent);
+  background: none;
+  text-decoration: underline;
+}
+
+/* --- "Who are you?" (M1) --- */
+
+.name-gate {
+  max-width: 28rem;
+}
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.name-form .field,
+#name {
+  width: 100%;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* --- Book form (M3) --- */
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.date-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.date-time legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.field select {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+#booking-room {
+  width: 16rem;
+  max-width: 100%;
+}
+
+select:focus-visible,
+h1:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- My bookings (M4) --- */
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.booking-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.booking-actions {
+  min-width: 10rem;
+}
+
+.booking-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.booking-state {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.secondary-button {
+  color: var(--accent);
+  background: #ffffff;
+}
+
+.row-error {
+  margin: 0.4rem 0 0;
+}
+
+/* --- Day view (M5): a plain list, "Free" or "Booked" in words --- */
+
+.day-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+#day-room {
+  width: 16rem;
+  max-width: 100%;
+}
+
+.day-slots {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.day-slot {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.day-slot-time {
+  min-width: 8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-slot-booked .day-slot-status {
+  font-weight: 600;
+}
+
+.day-slot-free .day-slot-status {
+  color: var(--muted);
+}
+
+/* --- Find a room (M6) --- */
+
+#find-people {
+  width: 6rem;
+}
+
+.finder-results {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.finder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.finder-room {
+  min-width: 10rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.finder-seats {
+  min-width: 5rem;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Narrow screens (down to 360 px): stack the form fields --- */
+
+@media (max-width: 767px) {
+  .room-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-form,
+  .date-time {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #booking-room,
+  #day-room {
+    width: 100%;
+  }
+
+  .day-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #room-name,
+  #room-capacity {
+    width: 100%;
+  }
+
+  .badge {
+    margin-left: 0;
+  }
+
+  /* My bookings: table rows become stacked cards */
+  .booking-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .booking-table,
+  .booking-table tbody,
+  .booking-table tr,
+  .booking-table td {
+    display: block;
+  }
+
+  .booking-table tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .booking-table td {
+    padding: 0.15rem 0;
+    border-bottom: none;
+  }
+}

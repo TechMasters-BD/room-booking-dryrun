@@ -1,0 +1,17 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-packaging",
+  "version": 1,
+  "writes": [
+    { "path": "backend/tests/test_smoke_check.py" },
+    { "path": "backend/scripts/smoke_check.py" },
+    { "path": "backend/Dockerfile" },
+    { "path": "backend/.dockerignore" },
+    { "path": "frontend/nginx.conf" },
+    { "path": "frontend/Dockerfile" },
+    { "path": "frontend/.dockerignore" },
+    { "path": "docker-compose.yml" },
+    { "path": ".github/workflows/ci.yml" },
+    { "path": "docs/deploy.md" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-packaging",
+  "upstream_ids": ["NFR1.8", "NFR2.4", "NFR3.4", "NFR4.3", "NFR5.8"],
+  "coverage": [
+    { "id": "NFR1.8", "status": "OK", "target": "cicd-pipeline.md (postgres job)" },
+    { "id": "NFR2.4", "status": "OK", "target": "infrastructure-specification.md (nginx)" },
+    { "id": "NFR3.4", "status": "OK", "target": "infrastructure-specification.md (time zone check)" },
+    { "id": "NFR4.3", "status": "OK", "target": "cicd-pipeline.md (verify, images jobs)" },
+    { "id": "NFR5.8", "status": "OK", "target": "infrastructure-specification.md (Compose volume pgdata)" }
+  ]
+}

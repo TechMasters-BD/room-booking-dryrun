@@ -1,0 +1,15 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-skeleton",
+  "upstream_ids": ["NFR2.1", "NFR2.2", "NFR5.1", "NFR5.3", "NFR5.2", "NFR3.1", "NFR5.4", "NFR4.1"],
+  "coverage": [
+    { "id": "NFR2.1", "status": "N/A", "target": "application error handlers in api.py; no infrastructure needed" },
+    { "id": "NFR2.2", "status": "OK", "target": "request log on standard output of make backend (monitoring-design.md)" },
+    { "id": "NFR5.1", "status": "OK", "target": "SQLite file backend/roombooker.db by default; PostgreSQL via DATABASE_URL (infrastructure-specification.md)" },
+    { "id": "NFR5.3", "status": "OK", "target": "SQLite service configuration: PRAGMA foreign_keys = ON per connection" },
+    { "id": "NFR5.2", "status": "OK", "target": "shared database schema changed only by numbered steps through db.py (Shared Infrastructure)" },
+    { "id": "NFR3.1", "status": "N/A", "target": "column types are set in the schema step; no infrastructure needed" },
+    { "id": "NFR5.4", "status": "OK", "target": "fail-fast start logged to the make backend terminal (monitoring-design.md)" },
+    { "id": "NFR4.1", "status": "OK", "target": "make verify pipeline on the mob laptop (cicd-pipeline.md)" }
+  ]
+}

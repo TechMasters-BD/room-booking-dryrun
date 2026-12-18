@@ -1,0 +1,64 @@
+# Room Booker CI (U5, D11): on every push. Three jobs in parallel; CI is green only when all pass.
+# No repository secrets. Nothing is pushed or deployed: a person deploys by hand (docs/deploy.md).
+name: CI
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: make verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: make setup
+      - run: make verify
+
+  postgres:
+    name: PostgreSQL overlap check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          # A fixed test value for this throwaway CI database only; never used for the deploy.
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install './backend[postgres]'
+      - run: python backend/scripts/pg_overlap_check.py
+        env:
+          DATABASE_URL: postgresql://postgres:ci-only-password@localhost:5432/postgres
+
+  images:
+    name: Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # .env.example must give every variable docker-compose.yml requires (each is ${VAR:?...}).
+      # The password is left empty in .env.example on purpose, so a throwaway value comes from here.
+      - name: Check .env.example against docker-compose.yml
+        run: docker compose --env-file .env.example config -q
+        env:
+          POSTGRES_PASSWORD: ci-check-only
+      - run: docker build -t roombooker-api:ci backend
+      - run: docker build -t roombooker-web:ci frontend

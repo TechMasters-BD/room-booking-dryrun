@@ -1,0 +1,21 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-book-a-room",
+  "upstream_ids": ["NFR1.1", "NFR1.3", "NFR1.2", "NFR2.3", "NFR1.4", "NFR1.5", "NFR5.5", "NFR1.6", "NFR1.7", "NFR5.6", "NFR5.7", "NFR3.2", "NFR3.3", "NFR4.2"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "application latency on U1's single API process; no infrastructure change" },
+    { "id": "NFR1.3", "status": "N/A", "target": "transaction length is application design; no infrastructure change" },
+    { "id": "NFR1.2", "status": "OK", "target": "infrastructure-specification.md: guard index and exclusion constraint created by schema step 2 on each database" },
+    { "id": "NFR2.3", "status": "N/A", "target": "error bodies come from api.py handlers; no infrastructure needed" },
+    { "id": "NFR1.4", "status": "OK", "target": "cicd-pipeline.md: SQLite concurrency test in make verify; PostgreSQL by hand after the U5 deploy" },
+    { "id": "NFR1.5", "status": "OK", "target": "cicd-pipeline.md: covered by the tests make verify runs" },
+    { "id": "NFR5.5", "status": "N/A", "target": "data size fits U1's single SQLite file or PostgreSQL database; nothing to provision" },
+    { "id": "NFR1.6", "status": "OK", "target": "infrastructure-specification.md: btree_gist and role rights on the Compose PostgreSQL" },
+    { "id": "NFR1.7", "status": "N/A", "target": "SQLite lock wait is set in db.py; no infrastructure needed" },
+    { "id": "NFR5.6", "status": "OK", "target": "infrastructure-specification.md: version-1 databases upgraded on next start; rollback row" },
+    { "id": "NFR5.7", "status": "OK", "target": "monitoring-design.md: failure line in make backend or docker compose logs" },
+    { "id": "NFR3.2", "status": "OK", "target": "infrastructure-specification.md: TZ passed to the API container (U5 hand-off)" },
+    { "id": "NFR3.3", "status": "N/A", "target": "time format is application code; no infrastructure needed" },
+    { "id": "NFR4.2", "status": "OK", "target": "cicd-pipeline.md: make verify before the U2 squash commit" }
+  ]
+}

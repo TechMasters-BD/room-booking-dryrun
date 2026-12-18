@@ -1,0 +1,16 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-my-bookings",
+  "upstream_ids": ["NFR1.9", "NFR1.10", "NFR2.5", "NFR5.9", "NFR5.10", "NFR3.5", "NFR1.11", "NFR1.12", "NFR1.13"],
+  "coverage": [
+    { "id": "NFR1.9", "status": "OK", "target": "monitoring-design.md (request log timings)" },
+    { "id": "NFR1.10", "status": "OK", "target": "infrastructure-specification.md (schema step 3)" },
+    { "id": "NFR2.5", "status": "OK", "target": "infrastructure-specification.md (nginx forwards API answers unchanged)" },
+    { "id": "NFR5.9", "status": "N/A", "target": "no infrastructure need; list size bounded in the app" },
+    { "id": "NFR5.10", "status": "OK", "target": "infrastructure-specification.md (rollback)" },
+    { "id": "NFR3.5", "status": "OK", "target": "cicd-pipeline.md (postgres job time form)" },
+    { "id": "NFR1.11", "status": "OK", "target": "cicd-pipeline.md (verify job)" },
+    { "id": "NFR1.12", "status": "OK", "target": "cicd-pipeline.md (verify job)" },
+    { "id": "NFR1.13", "status": "OK", "target": "cicd-pipeline.md (verify job, Vitest)" }
+  ]
+}
