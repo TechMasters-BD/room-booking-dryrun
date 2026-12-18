@@ -43,3 +43,4 @@ aidlc/diagnostics/
 .claude/settings.local.json
 # END AI-DLC:gitignore
 *.egg-info/
+*.egg-info/
