@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Booker: Rooms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F5}
+a{color:#2F4AD0}a:hover{color:#1F338F}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid #2F4AD0;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1A1A1A; background: #F7F7F5; min-height: 820px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; min-height: 40px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F4AD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg>
+<span>Room Booker</span>
+</div>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex: 1 1 auto; flex-wrap: wrap">
+<a href="book-a-room.html" style="padding: 10px 14px; border-radius: 8px; color: #4A4F57; font-weight: 500; font-size: 14px; text-decoration: none">Book</a>
+<a href="rooms.html" aria-current="page" style="padding: 10px 14px; border-radius: 8px; background: #EEF1FC; color: #1F338F; font-weight: 600; font-size: 14px; text-decoration: none">Rooms</a>
+<a href="my-bookings.html" style="padding: 10px 14px; border-radius: 8px; color: #4A4F57; font-weight: 500; font-size: 14px; text-decoration: none">My bookings</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="who" style="font-size: 13px; color: #5F6368">Booking as</label>
+<input id="who" value="Jordan Lee" readonly="" style="font: inherit; font-size: 14px; width: 150px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; background: #FFFFFF; color: #1A1A1A">
+</div>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Rooms</h1>
+<p style="margin: 0; font-size: 15px; color: #5F6368">Every room in the office. Rooms hold 2 to 20 people.</p>
+</div>
+
+<form aria-labelledby="add" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="add" style="margin: 0; font-size: 16px; font-weight: 600">Add a room</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 3 1 240px">
+<label for="rn" style="font-size: 13px; font-weight: 500; color: #4A4F57">Name</label>
+<input id="rn" placeholder="e.g. Orion" style="font: inherit; font-size: 15px; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; color: #1A1A1A">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 140px">
+<label for="rc" style="font-size: 13px; font-weight: 500; color: #4A4F57">Capacity</label>
+<input id="rc" placeholder="2 to 20" style="font: inherit; font-size: 15px; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; color: #1A1A1A">
+</div>
+<button type="button" style="font: inherit; font-size: 15px; font-weight: 600; height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: #2F4AD0; color: #FFFFFF; cursor: pointer">Add room</button>
+</div>
+</form>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">5 rooms</h2>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 560px; background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="width: 40%; text-align: left; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8">Name</th>
+<th scope="col" style="width: 20%; text-align: left; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8">Capacity</th>
+<th scope="col" style="width: 25%; text-align: left; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8">Booked today</th>
+<th scope="col" style="width: 15%; text-align: right; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; font-weight: 600; border-bottom: 1px solid #EDEDE9">Atlas</th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">20 people</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; color: #4A4F57">2 bookings</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: #B3261E; cursor: pointer">Remove</button></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; font-weight: 600; border-bottom: 1px solid #EDEDE9">Lyra</th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">12 people</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; color: #4A4F57">2 bookings</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: #B3261E; cursor: pointer">Remove</button></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; font-weight: 600; border-bottom: 1px solid #EDEDE9">Orion</th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">8 people</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; color: #4A4F57">3 bookings</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: #B3261E; cursor: pointer">Remove</button></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; font-weight: 600; border-bottom: 1px solid #EDEDE9">Vega</th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">4 people</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; color: #4A4F57">2 bookings</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: #B3261E; cursor: pointer">Remove</button></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; font-weight: 600; border-bottom: 1px solid #EDEDE9">Nova</th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">2 people</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; color: #4A4F57">1 booking</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: #B3261E; cursor: pointer">Remove</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5F6368">Removing a room asks first and shows how many future bookings it has.</p>
+</div>
+</main>
+</div>
+</body>
+</html>

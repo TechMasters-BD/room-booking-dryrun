@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Booker: My bookings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F5}
+a{color:#2F4AD0}a:hover{color:#1F338F}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid #2F4AD0;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1A1A1A; background: #F7F7F5; min-height: 720px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; min-height: 40px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F4AD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg>
+<span>Room Booker</span>
+</div>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex: 1 1 auto; flex-wrap: wrap">
+<a href="book-a-room.html" style="padding: 10px 14px; border-radius: 8px; color: #4A4F57; font-weight: 500; font-size: 14px; text-decoration: none">Book</a>
+<a href="rooms.html" style="padding: 10px 14px; border-radius: 8px; color: #4A4F57; font-weight: 500; font-size: 14px; text-decoration: none">Rooms</a>
+<a href="my-bookings.html" aria-current="page" style="padding: 10px 14px; border-radius: 8px; background: #EEF1FC; color: #1F338F; font-weight: 600; font-size: 14px; text-decoration: none">My bookings</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="who" style="font-size: 13px; color: #5F6368">Booking as</label>
+<input id="who" value="Jordan Lee" readonly="" style="font: inherit; font-size: 14px; width: 150px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; background: #FFFFFF; color: #1A1A1A">
+</div>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">My bookings</h1>
+<p style="margin: 0; font-size: 15px; color: #5F6368">Upcoming bookings made as Jordan Lee.</p>
+</div>
+<a href="book-a-room.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 8px; background: #2F4AD0; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Book a room</a>
+</div>
+
+<div role="status" style="display: flex; gap: 12px; align-items: center; background: #EAF5EE; border: 1px solid #C4E3CF; border-radius: 10px; padding: 14px 16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E6B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+<span style="font-size: 14px; color: #174F2B"><strong>Booking cancelled.</strong> Vega, Tue 22 Dec, 15:00 to 15:30 is free again.</span>
+</div>
+
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 620px; background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="width: 26%; text-align: left; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8">Room</th>
+<th scope="col" style="width: 26%; text-align: left; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8">Date</th>
+<th scope="col" style="width: 30%; text-align: left; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8">Time</th>
+<th scope="col" style="width: 18%; text-align: right; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E4E4E0; background: #FAFAF8"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; border-bottom: 1px solid #EDEDE9"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Lyra</span><span style="font-size: 13px; font-weight: 400; color: #5F6368">Seats 12</span></div></th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9">Mon 21 Dec</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">10:00 to 11:00</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 16px; border: 1px solid #D6D6D1; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; cursor: pointer">Cancel</button></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; border-bottom: 1px solid #EDEDE9"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Orion</span><span style="font-size: 13px; font-weight: 400; color: #5F6368">Seats 8</span></div></th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9">Mon 21 Dec</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">14:00 to 15:30</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 16px; border: 1px solid #D6D6D1; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; cursor: pointer">Cancel</button></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 20px; border-bottom: 1px solid #EDEDE9"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Atlas</span><span style="font-size: 13px; font-weight: 400; color: #5F6368">Seats 20</span></div></th>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9">Wed 23 Dec</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid #EDEDE9; font-variant-numeric: tabular-nums">09:00 to 12:00</td>
+<td style="padding: 8px 12px; border-bottom: 1px solid #EDEDE9; text-align: right"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 44px; padding: 0 16px; border: 1px solid #D6D6D1; border-radius: 8px; background: #FFFFFF; color: #1A1A1A; cursor: pointer">Cancel</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #FFFFFF; border: 1px dashed #D6D6D1; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="font-size: 12px; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.04em">Empty state</span>
+<strong style="font-size: 16px">No bookings yet</strong>
+<span style="font-size: 14px; color: #5F6368">Rooms you book will show up here.</span>
+</div>
+</main>
+</div>
+</body>
+</html>

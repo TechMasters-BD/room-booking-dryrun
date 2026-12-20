@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Booker: Book a room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F5}
+a{color:#2F4AD0}a:hover{color:#1F338F}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid #2F4AD0;outline-offset:2px}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1A1A1A; background: #F7F7F5; min-height: 760px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; min-height: 40px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F4AD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg>
+<span>Room Booker</span>
+</div>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex: 1 1 auto; flex-wrap: wrap">
+<a href="book-a-room.html" aria-current="page" style="padding: 10px 14px; border-radius: 8px; background: #EEF1FC; color: #1F338F; font-weight: 600; font-size: 14px; text-decoration: none">Book</a>
+<a href="rooms.html" style="padding: 10px 14px; border-radius: 8px; color: #4A4F57; font-weight: 500; font-size: 14px; text-decoration: none">Rooms</a>
+<a href="my-bookings.html" style="padding: 10px 14px; border-radius: 8px; color: #4A4F57; font-weight: 500; font-size: 14px; text-decoration: none">My bookings</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="who" style="font-size: 13px; color: #5F6368">Booking as</label>
+<input id="who" value="Jordan Lee" readonly="" style="font: inherit; font-size: 14px; width: 150px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; background: #FFFFFF; color: #1A1A1A">
+</div>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Book a room</h1>
+<p style="margin: 0; font-size: 15px; color: #5F6368">Pick a time and group size. We only show rooms that fit.</p>
+</div>
+
+<form style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px">
+<label for="d" style="font-size: 13px; font-weight: 500; color: #4A4F57">Date</label>
+<input id="d" value="Mon, 21 Dec 2026" readonly="" style="font: inherit; font-size: 15px; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; color: #1A1A1A">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 120px">
+<label for="f" style="font-size: 13px; font-weight: 500; color: #4A4F57">From</label>
+<input id="f" value="10:00" readonly="" style="font: inherit; font-size: 15px; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; color: #1A1A1A">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 120px">
+<label for="t" style="font-size: 13px; font-weight: 500; color: #4A4F57">To</label>
+<input id="t" value="11:00" readonly="" style="font: inherit; font-size: 15px; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; color: #1A1A1A">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 100px">
+<label for="p" style="font-size: 13px; font-weight: 500; color: #4A4F57">People</label>
+<input id="p" value="6" readonly="" style="font: inherit; font-size: 15px; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; color: #1A1A1A">
+</div>
+<button type="button" style="font: inherit; font-size: 15px; font-weight: 600; height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: #2F4AD0; color: #FFFFFF; cursor: pointer">Find rooms</button>
+</form>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-labelledby="res" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 id="res" style="margin: 0; font-size: 16px; font-weight: 600">3 rooms fit 6 people, 10:00 to 11:00</h2>
+
+<div role="alert" style="display: flex; gap: 12px; align-items: flex-start; background: #FCEEEE; border: 1px solid #F2C9C6; border-radius: 10px; padding: 14px 16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 14px; color: #8C1D18">Orion is already booked 10:00 to 11:00</strong>
+<span style="font-size: 14px; color: #5C1A16">Someone booked it a moment before you. Pick another room below, or change the time.</span>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #EDEDE9">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Lyra</span>
+<span style="font-size: 13px; color: #5F6368">Seats 12</span>
+</div>
+<span style="font-size: 13px; font-weight: 500; color: #1F338F; background: #EEF1FC; padding: 4px 10px; border-radius: 999px">Free</span>
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #2F4AD0; color: #FFFFFF; cursor: pointer">Book</button>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #EDEDE9">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Atlas</span>
+<span style="font-size: 13px; color: #5F6368">Seats 20</span>
+</div>
+<span style="font-size: 13px; font-weight: 500; color: #1F338F; background: #EEF1FC; padding: 4px 10px; border-radius: 999px">Free</span>
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #2F4AD0; color: #FFFFFF; cursor: pointer">Book</button>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px 20px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600; color: #5F6368">Orion</span>
+<span style="font-size: 13px; color: #5F6368">Seats 8</span>
+</div>
+<span style="font-size: 13px; font-weight: 500; color: #4A4F57; background: #EDEDE9; padding: 4px 10px; border-radius: 999px">Taken</span>
+<button type="button" disabled="" style="font: inherit; font-size: 14px; font-weight: 600; height: 44px; padding: 0 18px; border: 1px solid #E4E4E0; border-radius: 8px; background: #F7F7F5; color: #6B6F76">Book</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5F6368">Vega (4) and Nova (2) are too small for 6 people.</p>
+</section>
+
+<section aria-labelledby="day" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="day" style="margin: 0; font-size: 16px; font-weight: 600">When rooms are free, Mon 21 Dec</h2>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #4A4F57">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #F0F0EC; border: 1px solid #DCDCD6"></span>Free</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #4A4F57"></span>Booked</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; border: 2px solid #2F4AD0; box-sizing: border-box"></span>Your time</span>
+</div>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 460px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px">
+<span></span>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #5F6368; font-variant-numeric: tabular-nums"><span>08</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Orion</span>
+<div style="position: relative; height: 32px; border-radius: 6px; background: #F0F0EC">
+<span style="position: absolute; top: 0; bottom: 0; left: 10%; width: 20%; background: #4A4F57; border-radius: 6px"></span>
+<span style="position: absolute; top: 0; bottom: 0; left: 60%; width: 15%; background: #4A4F57; border-radius: 6px"></span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Vega</span>
+<div style="position: relative; height: 32px; border-radius: 6px; background: #F0F0EC">
+<span style="position: absolute; top: 0; bottom: 0; left: 5%; width: 10%; background: #4A4F57; border-radius: 6px"></span>
+<span style="position: absolute; top: 0; bottom: 0; left: 50%; width: 10%; background: #4A4F57; border-radius: 6px"></span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Lyra</span>
+<div style="position: relative; height: 32px; border-radius: 6px; background: #F0F0EC">
+<span style="position: absolute; top: 0; bottom: 0; left: 35%; width: 10%; background: #4A4F57; border-radius: 6px"></span>
+<span style="position: absolute; top: 0; bottom: 0; left: 80%; width: 10%; background: #4A4F57; border-radius: 6px"></span>
+<span style="position: absolute; top: -3px; bottom: -3px; left: 20%; width: 10%; border: 2px solid #2F4AD0; border-radius: 6px; box-sizing: border-box"></span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Atlas</span>
+<div style="position: relative; height: 32px; border-radius: 6px; background: #F0F0EC">
+<span style="position: absolute; top: 0; bottom: 0; left: 40%; width: 10%; background: #4A4F57; border-radius: 6px"></span>
+<span style="position: absolute; top: 0; bottom: 0; left: 70%; width: 25%; background: #4A4F57; border-radius: 6px"></span>
+<span style="position: absolute; top: -3px; bottom: -3px; left: 20%; width: 10%; border: 2px solid #2F4AD0; border-radius: 6px; box-sizing: border-box"></span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center">
+<span style="font-size: 14px; font-weight: 500">Nova</span>
+<div style="position: relative; height: 32px; border-radius: 6px; background: #F0F0EC">
+<span style="position: absolute; top: 0; bottom: 0; left: 20%; width: 5%; background: #4A4F57; border-radius: 6px"></span>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5F6368">Open 08:00 to 18:00. Bookings start on the half hour.</p>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>
