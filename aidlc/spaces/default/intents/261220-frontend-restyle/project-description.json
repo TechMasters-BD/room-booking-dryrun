@@ -1,0 +1,1 @@
+"Restyle the frontend to match the mockups in docs/ui. Read docs/ui/README.md first: take the layout, colors, Inter font and navigation from the mockups, and follow its table of where the documents win. Keep every API, rule and test as it is. Plain CSS in frontend/src/styles.css only."

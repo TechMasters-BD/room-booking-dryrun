@@ -70,6 +70,7 @@ export default function RoomsPage() {
   return (
     <main className="page">
       <h1>Rooms</h1>
+      <p className="page-subtitle">Every room in the office.</p>
       <RoomList status={status} rooms={rooms} />
       <RoomForm onCreated={addRoom} />
     </main>

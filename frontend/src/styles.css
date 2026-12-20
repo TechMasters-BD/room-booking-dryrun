@@ -1,4 +1,7 @@
 /* Room Booker: all styles live in this file (plain CSS, no framework). */
+/* Look taken from the mockups in docs/ui: palette, Inter, header pills, cards and tables. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 *,
 *::before,
@@ -7,60 +10,118 @@
 }
 
 :root {
-  --text: #1f2328;
-  --muted: #57606a;
-  --border: #d0d7de;
-  --surface: #f6f8fa;
-  --accent: #0b5cad;
-  --success: #116329;
-  --error: #a40e26;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Palette from docs/ui/README.md */
+  --page: #f7f7f5;
+  --card: #ffffff;
+  --border: #e4e4e0;
+  --text: #1a1a1a;
+  --muted: #5f6368;
+  --accent: #2f4ad0;
+  --accent-tint: #eef1fc;
+  --error: #b3261e;
+  --error-bg: #fceeee;
+  --success: #1e6b3a;
+  --success-bg: #eaf5ee;
+
+  /* Shades the mockup HTML itself uses */
+  --input-border: #d6d6d1;
+  --label: #4a4f57;
+  --table-head: #fafaf8;
+  --row-border: #edede9;
+  --accent-strong: #1f338f;
+  --error-border: #f2c9c6;
+  --error-text: #8c1d18;
+  --success-border: #c4e3cf;
+  --success-text: #174f2b;
+  --disabled-text: #6b6f76;
+
+  /* If Google Fonts cannot be reached, the system font takes over. */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   color: var(--text);
-  background: #ffffff;
+  background: var(--page);
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  background: var(--page);
 }
 
-/* --- Top bar (M0) --- */
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-strong);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+h1:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Top bar (M0): white bar, centred container, pill links --- */
 
 .top-bar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar-inner {
+  max-width: 1200px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 12px 32px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  gap: 12px 32px;
 }
 
-.app-name {
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
   font-weight: 700;
-  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.app-icon {
+  flex: none;
+  color: var(--accent);
 }
 
 .top-nav {
   display: flex;
-  gap: 1rem;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .top-nav-link {
-  color: var(--accent);
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--label);
+  font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
 }
 
-.top-nav-link:hover,
-.top-nav-link:focus-visible {
-  text-decoration: underline;
+.top-nav-link:hover {
+  color: var(--accent-strong);
+  background: var(--page);
 }
 
 .top-nav-link[aria-current="page"] {
+  background: var(--accent-tint);
+  color: var(--accent-strong);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
 }
 
 /* --- API badge: dot plus text; colour is never the only signal --- */
@@ -68,18 +129,19 @@ body {
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-left: auto;
-  padding: 0.15rem 0.6rem;
+  gap: 6px;
+  padding: 4px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 0.875rem;
-  background: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label);
+  background: var(--card);
 }
 
 .badge-dot {
-  width: 0.6rem;
-  height: 0.6rem;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--muted);
 }
@@ -92,226 +154,254 @@ body {
   background: var(--error);
 }
 
-/* --- Page --- */
-
-.page {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-h1 {
-  font-size: 1.5rem;
-  margin: 0.5rem 0 1rem;
-}
-
-h2 {
-  font-size: 1.125rem;
-  margin: 1.5rem 0 0.75rem;
-}
-
-/* --- Rooms table --- */
-
-.room-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.room-table th,
-.room-table td {
-  padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.room-table th {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-/* --- Room form --- */
-
-.room-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.75rem 1rem;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.field label {
-  font-weight: 600;
-}
-
-.field input {
-  font: inherit;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--muted);
-  border-radius: 4px;
-  min-width: 0;
-}
-
-#room-name {
-  width: 16rem;
-  max-width: 100%;
-}
-
-#room-capacity {
-  width: 6rem;
-}
-
-button {
-  font: inherit;
-  padding: 0.45rem 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  color: #ffffff;
-  background: var(--accent);
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-input:focus-visible,
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* --- Messages --- */
-
-.message {
-  margin: 0.75rem 0;
-  color: var(--muted);
-}
-
-.message-success {
-  color: var(--success);
-}
-
-.message-error {
-  color: var(--error);
-}
-
-/* --- Name in the top bar (M0) --- */
+/* --- Name in the top bar: "Booking as", the name, then Change --- */
 
 .user-name-area {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 10px;
   min-width: 0;
 }
 
+.user-name-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .user-name {
+  font-size: 14px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.link-button {
-  padding: 0;
-  border: none;
-  color: var(--accent);
-  background: none;
-  text-decoration: underline;
-}
+/* --- Page: centred container, stacked sections 24px apart --- */
 
-/* --- "Who are you?" (M1) --- */
-
-.name-gate {
-  max-width: 28rem;
-}
-
-.name-form {
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px 56px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
+  gap: 24px;
 }
 
-.name-form .field,
-#name {
-  width: 100%;
-}
-
-.hint {
+h1 {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-/* --- Book form (M3) --- */
+h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Sits 6px under the h1 (24px page gap minus 18px). */
+.page-subtitle {
+  margin: -18px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* --- Cards: forms and content blocks --- */
+
+.room-form-section,
+.booking-form,
+.day-form,
+.name-form {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.room-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.room-form,
+.day-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
 
 .booking-form {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 16px;
+}
+
+/* --- Form fields --- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 15px;
+  height: 44px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--card);
+}
+
+#room-name,
+#booking-room,
+#day-room {
+  width: 16rem;
+  max-width: 100%;
+}
+
+#room-capacity,
+#find-people {
+  width: 8rem;
 }
 
 .date-time {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
+  gap: 12px 16px;
   margin: 0;
-  padding: 0.5rem 0.75rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  padding: 8px 16px 16px;
+  border: 1px solid var(--row-border);
+  border-radius: 10px;
 }
 
 .date-time legend {
+  padding: 0 4px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 0 0.25rem;
+  color: var(--label);
 }
 
-.field select {
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* --- Buttons: primary is the accent; secondary and Change are outlined --- */
+
+button {
   font: inherit;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--muted);
-  border-radius: 4px;
-  background: #ffffff;
-  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--accent);
+  cursor: pointer;
 }
 
-#booking-room {
-  width: 16rem;
-  max-width: 100%;
+button:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
 }
 
-select:focus-visible,
-h1:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.secondary-button,
+.link-button {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 16px;
+  border: 1px solid var(--input-border);
+  color: var(--text);
+  background: var(--card);
 }
 
-/* --- My bookings (M4) --- */
+.secondary-button:hover,
+.link-button:hover {
+  border-color: var(--label);
+  background: var(--page);
+}
 
+.link-button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+button:disabled,
+button:disabled:hover {
+  border-color: var(--border);
+  color: var(--disabled-text);
+  background: var(--page);
+  cursor: not-allowed;
+}
+
+/* --- Tables (Rooms, My bookings): white rounded cards --- */
+
+.room-table,
 .booking-table {
   width: 100%;
-  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+  background: var(--card);
 }
 
-.booking-table th,
-.booking-table td {
-  padding: 0.4rem 0.5rem;
+.room-table th,
+.booking-table th {
+  padding: 12px 20px;
   border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--table-head);
+}
+
+.room-table td,
+.booking-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--row-border);
   text-align: left;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
 
-.booking-table th {
-  color: var(--muted);
+.room-table tbody tr:last-child td,
+.booking-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.room-table td:first-child,
+.booking-table td:first-child {
   font-weight: 600;
+}
+
+.booking-table td:nth-child(2),
+.booking-table td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
 }
 
 .booking-actions {
@@ -322,48 +412,136 @@ h1:focus-visible {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .booking-state {
-  color: var(--muted);
-  font-style: italic;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label);
+  background: var(--row-border);
 }
 
-.secondary-button {
-  color: var(--accent);
-  background: #ffffff;
+/* --- Messages: muted text; errors and successes are tinted boxes --- */
+
+.message {
+  margin: 0;
+  color: var(--muted);
+}
+
+.message-error,
+.message-success {
+  position: relative;
+  padding: 14px 16px 14px 40px;
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.message-error {
+  border-color: var(--error-border);
+  color: var(--error-text);
+  background: var(--error-bg);
+}
+
+.message-success {
+  border-color: var(--success-border);
+  color: var(--success-text);
+  background: var(--success-bg);
+}
+
+/* A CSS-only icon dot; the words remain the signal. */
+.message-error::before,
+.message-success::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.message-error::before {
+  background: var(--error);
+}
+
+.message-success::before {
+  background: var(--success);
+}
+
+.message-success a {
+  color: var(--success-text);
+  font-weight: 600;
 }
 
 .row-error {
-  margin: 0.4rem 0 0;
+  margin: 8px 0 0;
+  padding: 8px 12px 8px 32px;
+  font-size: 13px;
 }
 
-/* --- Day view (M5): a plain list, "Free" or "Booked" in words --- */
+.row-error::before {
+  top: 14px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+}
 
-.day-form {
+/* Loading and empty states that sit directly on the page: a dashed card */
+.page > .message:not([role]) {
+  padding: 28px;
+  border: 1px dashed var(--input-border);
+  border-radius: 12px;
+  text-align: center;
+  background: var(--card);
+}
+
+/* --- "Who are you?" (M1) --- */
+
+.name-gate {
+  max-width: 560px;
+}
+
+.name-form {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.75rem 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }
 
-#day-room {
-  width: 16rem;
-  max-width: 100%;
+.name-form .field,
+#name {
+  width: 100%;
 }
 
-.day-slots {
+/* --- Day view (M5): a card list, "Free" or "Booked" in words --- */
+
+.day-slots,
+.finder-results {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 0;
   padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
 }
 
 .day-slot {
   display: flex;
-  gap: 1.5rem;
-  padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid var(--border);
+  align-items: center;
+  gap: 24px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--row-border);
+}
+
+.day-slot:last-child,
+.finder-row:last-child {
+  border-bottom: none;
 }
 
 .day-slot-time {
@@ -371,43 +549,49 @@ h1:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.day-slot-booked .day-slot-status {
-  font-weight: 600;
+.day-slot-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .day-slot-free .day-slot-status {
-  color: var(--muted);
+  color: var(--accent-strong);
+  background: var(--accent-tint);
+}
+
+.day-slot-booked .day-slot-status {
+  font-weight: 600;
+  color: var(--label);
+  background: var(--row-border);
 }
 
 /* --- Find a room (M6) --- */
 
-#find-people {
-  width: 6rem;
-}
-
-.finder-results {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
+.finder-results:empty {
+  display: none;
 }
 
 .finder-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid var(--border);
+  gap: 8px 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--row-border);
 }
 
 .finder-room {
-  min-width: 10rem;
+  flex: 1 1 10rem;
+  min-width: 0;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .finder-seats {
   min-width: 5rem;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -426,34 +610,28 @@ h1:focus-visible {
 /* --- Narrow screens (down to 360 px): stack the form fields --- */
 
 @media (max-width: 767px) {
-  .room-form {
-    flex-direction: column;
-    align-items: stretch;
+  .top-bar-inner {
+    padding: 12px 16px;
+    gap: 8px 16px;
   }
 
+  .page {
+    padding: 16px;
+  }
+
+  .room-form,
+  .day-form,
   .booking-form,
   .date-time {
     flex-direction: column;
     align-items: stretch;
   }
 
+  #room-name,
+  #room-capacity,
   #booking-room,
   #day-room {
     width: 100%;
-  }
-
-  .day-form {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  #room-name,
-  #room-capacity {
-    width: 100%;
-  }
-
-  .badge {
-    margin-left: 0;
   }
 
   /* My bookings: table rows become stacked cards */
@@ -473,12 +651,16 @@ h1:focus-visible {
   }
 
   .booking-table tr {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--row-border);
+  }
+
+  .booking-table tbody tr:last-child {
+    border-bottom: none;
   }
 
   .booking-table td {
-    padding: 0.15rem 0;
+    padding: 2px 0;
     border-bottom: none;
   }
 }

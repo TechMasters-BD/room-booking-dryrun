@@ -47,6 +47,7 @@ export default function BookPage() {
   return (
     <main className="page">
       <h1 tabIndex={-1}>Book a room</h1>
+      <p className="page-subtitle">Pick a room, a day and a time.</p>
       <BookContent status={status} rooms={rooms} />
     </main>
   );

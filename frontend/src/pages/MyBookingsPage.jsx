@@ -166,6 +166,7 @@ export default function MyBookingsPage() {
       <h1 ref={heading} tabIndex={-1}>
         My bookings
       </h1>
+      <p className="page-subtitle">The bookings you have made under your name.</p>
       <Message message={message} />
       {content}
     </main>
